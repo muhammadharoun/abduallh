@@ -82,22 +82,39 @@
     <section class="stats-section">
       <div class="container">
         <div class="stats-grid">
+
           <div class="stat-card">
-            <div class="stat-card__num" data-count="6000000">0</div>
+            <div class="stat-card__dot"></div>
+            <div class="stat-card__num">
+              <span data-count="6000000">0</span><span class="stat-plus">+</span>
+            </div>
             <div class="stat-card__label">مبيعات محققة (SAR)</div>
           </div>
+
           <div class="stat-card">
-            <div class="stat-card__num" data-count="1000000">0</div>
+            <div class="stat-card__dot"></div>
+            <div class="stat-card__num">
+              <span data-count="1000000">0</span><span class="stat-plus">+</span>
+            </div>
             <div class="stat-card__label">إنفاق إعلاني مُدار (SAR)</div>
           </div>
+
           <div class="stat-card">
-            <div class="stat-card__num" data-count="3">0</div>
+            <div class="stat-card__dot"></div>
+            <div class="stat-card__num">
+              <span data-count="3">0</span><span class="stat-plus">+</span>
+            </div>
             <div class="stat-card__label">سنوات خبرة عملية</div>
           </div>
+
           <div class="stat-card">
-            <div class="stat-card__num" data-count="50">0</div>
+            <div class="stat-card__dot"></div>
+            <div class="stat-card__num">
+              <span data-count="50">0</span><span class="stat-plus">+</span>
+            </div>
             <div class="stat-card__label">مشروع ومتجر</div>
           </div>
+
         </div>
       </div>
     </section>
@@ -112,15 +129,17 @@
         <div class="services-grid">
 
           <div class="service-card">
-            <div class="service-card__icon">📢</div>
-            <h3>إدارة حملات إعلانية</h3>
-            <p class="muted">تصميم وإطلاق وإدارة الحملات على منصات متعددة بهدف زيادة المبيعات وتحقيق أفضل ROAS ممكن، مع تتبع دقيق ومتابعة يومية.</p>
-          </div>
-
-          <div class="service-card">
             <div class="service-card__icon">🧠</div>
             <h3>استشارات تسويقية</h3>
             <p class="muted">جلسة تحليل معمقة لحملاتك وحسابك الإعلاني مع وضع خطة عمل واضحة لتحسين الأداء والوصول لأهدافك وميزانيتك.</p>
+            <div class="service-card__dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="service-card service-card--featured">
+            <div class="service-card__icon">📢</div>
+            <h3>إدارة حملات إعلانية</h3>
+            <p>تصميم وإطلاق وإدارة الحملات على منصات متعددة بهدف زيادة المبيعات وتحقيق أفضل ROAS ممكن، مع تتبع دقيق ومتابعة يومية.</p>
+            <div class="service-card__dots" aria-hidden="true"></div>
           </div>
 
           <div class="service-card service-card--coming">
@@ -128,6 +147,7 @@
             <div class="service-card__icon">🛠️</div>
             <h3>أداة التحليل</h3>
             <p class="muted">أداة خاصة يتم تطويرها حالياً للتحليل المتقدم ومتابعة الأداء الإعلاني، ستكون متاحة للتجار في الفترة القادمة.</p>
+            <div class="service-card__dots" aria-hidden="true"></div>
           </div>
 
         </div>
