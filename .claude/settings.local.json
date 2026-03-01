@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install python-docx -q)",
+      "Bash(python -c \"import docx; doc = docx.Document\\(''outline.docx''\\); [print\\(p.text\\) for p in doc.paragraphs]\")",
+      "Bash(python -c \":*)"
+    ]
+  }
+}
