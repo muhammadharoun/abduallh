@@ -62,57 +62,46 @@ function scrollCarousel(carousel, direction) {
 coursesPrev?.addEventListener("click", () => scrollCarousel(coursesCarousel, 1));
 coursesNext?.addEventListener("click", () => scrollCarousel(coursesCarousel, -1));
 
-/* ---------- Testimonials Auto-Carousel ---------- */
+/* ---------- Testimonials Carousel ---------- */
 (function initTestimonials() {
-  const track = document.getElementById("testimonialsTrack");
-  const dots  = document.querySelectorAll("#testimonialsDots .dot");
-  if (!track || !dots.length) return;
+  const track   = document.getElementById("testimonialsTrack");
+  const dots    = document.querySelectorAll("#testimonialsDots .dot");
+  const prevBtn = document.getElementById("testimonialsPrev");
+  const nextBtn = document.getElementById("testimonialsNext");
+  if (!track) return;
 
-  const cards  = track.querySelectorAll(".testimonial-card");
-  let current  = 0;
-  let timer    = null;
+  const cards = Array.from(track.querySelectorAll(".testimonial-card"));
+  const GAP   = 18;
+  let current = 0;
+  let timer   = null;
 
-  function showCard(index) {
-    // On mobile, hide all then show one
-    if (window.innerWidth <= 820) {
-      cards.forEach((c, i) => {
-        c.style.display = i === index ? "flex" : "none";
-      });
-    } else {
-      cards.forEach(c => { c.style.display = ""; });
-    }
-    dots.forEach((d, i) => d.classList.toggle("active", i === index));
-    current = index;
-  }
+  function perPage() { return window.innerWidth <= 820 ? 1 : 3; }
+  function maxIdx()  { return Math.max(0, cards.length - perPage()); }
 
-  function nextCard() {
-    showCard((current + 1) % cards.length);
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, maxIdx()));
+    const cardW  = cards[0].getBoundingClientRect().width;
+    const offset = -(current * (cardW + GAP));
+    track.style.transform = `translateX(${offset}px)`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === current));
   }
 
   function startAuto() {
     clearInterval(timer);
-    timer = setInterval(nextCard, 4000);
+    timer = setInterval(() => goTo(current >= maxIdx() ? 0 : current + 1), 4000);
   }
+
+  prevBtn?.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+  nextBtn?.addEventListener("click", () => { goTo(current + 1); startAuto(); });
 
   dots.forEach(dot => {
-    dot.addEventListener("click", () => {
-      showCard(Number(dot.dataset.index));
-      startAuto();
-    });
+    dot.addEventListener("click", () => { goTo(+dot.dataset.index); startAuto(); });
   });
 
-  function handleResize() {
-    if (window.innerWidth <= 820) {
-      showCard(current);
-      startAuto();
-    } else {
-      clearInterval(timer);
-      cards.forEach(c => { c.style.display = ""; });
-    }
-  }
+  window.addEventListener("resize", () => goTo(0));
 
-  window.addEventListener("resize", handleResize);
-  handleResize();
+  goTo(0);
+  startAuto();
 })();
 
 /* ---------- Sticky Nav shadow on scroll ---------- */
